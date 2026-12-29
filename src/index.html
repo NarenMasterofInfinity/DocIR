@@ -1,0 +1,562 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>docIR · Document explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f9f6;color:#182f2b;font:15px/1.5 system-ui,sans-serif;--green:#11674e;--line:#dce3dc;--dim:#5c6e67}button,a,input,select{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none;transition:.15s}button,select,input,.btn{border:1px solid var(--line);border-radius:9px;padding:9px 15px;background:white;font-size:14px;font-weight:550}button:hover,a.btn:hover{background:#eef5ef;border-color:#90b4a4}button:focus-visible,a:focus-visible{outline:3px solid #60b993}header,.flex,.brand{display:flex;align-items:center;gap:12px}header{padding:0 5%;height:74px;border-bottom:1px solid var(--line);justify-content:space-between;background:#fff}.brand{font-size:23px;font-weight:700;letter-spacing:-1px;gap:9px}.brand svg{width:32px}.plain{border:0;background:none;color:var(--dim)}.primary{color:white;background:var(--green);border:1px solid var(--green);padding:11px 20px}.primary:hover,a.btn.primary:hover{background:#094c39}main{width:min(1160px,94%);margin:40px auto}#home{max-width:800px;margin:7vh auto 0;text-align:center}h1,h2,h3,p{margin:0}h1{font:normal clamp(34px,5vw,52px)/1.2 Georgia,serif;letter-spacing:-1.6px}p,small{color:var(--dim)}#home>p{margin:12px 0 30px;font-size:16px}.drop{display:flex;align-items:center;justify-content:center;gap:50px;background:#fff;border:1px dashed #9cb9ab;border-radius:20px;min-height:265px;padding:24px;text-align:left}.drop.over{background:#ebf8ed}.drop>svg{width:205px}.drop h2{font-size:20px;letter-spacing:-.5px}.drop p{margin:4px 0 20px;font-size:14px}.privacy{display:block;margin:14px auto 40px;font-size:13px}.examples{text-align:left;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:13px 0}.example .icon{float:left;margin:4px 14px 0 0}.example{text-align:left;background:white;padding:19px;border-radius:13px}.example b{display:flex;justify-content:space-between;margin:0 0 3px}.example small{display:block;font-weight:400;font-size:13px}.icon{display:inline-grid;place-items:center;height:36px;width:36px;background:#e2f1e9;color:#136548;border-radius:9px}.example:nth-child(2) .icon{background:#eeebff;color:#6353a3}.example:nth-child(3) .icon{background:#fbeed7;color:#996012}.icon svg{width:21px}h3{font-size:15px;letter-spacing:-.2px}.between{justify-content:space-between;flex-wrap:wrap}.panel,dialog{background:white;border:1px solid var(--line);border-radius:15px}dialog{width:min(690px,94vw);color:inherit;padding:25px}dialog::backdrop{background:#122c2455}pre{background:#f6f8f5;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace;max-height:55vh;overflow:auto}#error{color:#963726;background:#fff2ee;padding:12px;border-radius:10px;margin-bottom:20px;overflow-wrap:anywhere}#wait{text-align:center;margin-top:16vh}.spinner{height:42px;width:42px;margin:20px auto;border:3px solid #d2e8dc;border-top-color:var(--green);border-radius:100%;animation:spin 1s infinite linear}@keyframes spin{to{transform:rotate(360deg)}}#work h1{font-size:34px;overflow-wrap:anywhere;max-width:100%}#summary{max-width:840px;margin:10px 0 24px}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}.side{padding:10px;max-height:680px;overflow:auto}.side h3{padding:10px}.side button{width:100%;text-align:left;margin:2px 0;border:0;overflow-wrap:anywhere}.side small{display:block;font-weight:400}.side .active,.active{background:#e2f1e9;color:#11573e}.content{padding:22px;min-width:0}.content p{margin:5px 0 15px;font-size:14px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.chips button{font-size:12px;padding:5px 10px}.grid{max-height:405px;overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%}th,td{border-right:1px solid #e3eae5;border-bottom:1px solid #e3eae5;padding:7px 11px;white-space:nowrap;text-align:left;max-width:260px;overflow:hidden;text-overflow:ellipsis;min-width:94px}th{position:sticky;top:0;background:#f1f4f0;font-size:11px;color:#65746f;text-align:center;z-index:1}th:first-child{left:0;min-width:42px}thead th:first-child{z-index:2}td.hit{background:#e3f4e9;color:#104c39}td.head{background:#cce7d7;font-weight:650}td:hover{outline:1px solid #188665;outline-offset:-1px;cursor:pointer}.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.tools button,.tools input{padding:6px 10px}.tools input{width:110px}.tools small{margin-left:auto}#value{margin-top:12px;overflow-wrap:anywhere;font-size:13px}#status{font-size:13px;color:var(--dim)}#status:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#25a774;margin-right:7px}#status.bad:before{background:#d29637}[hidden]{display:none!important}
+@media(max-width:740px){header{padding:0 3%;height:60px}#status{display:none}main{margin:22px auto}#home{margin-top:30px}.drop{flex-direction:column;gap:6px;text-align:center}.drop>svg{width:132px}.examples,.layout{grid-template-columns:1fr}.example{padding:12px}.example .icon{float:left;margin:4px 12px 0 0}.example b{margin:0}.side{max-height:205px}.content{padding:14px}.flex{flex-wrap:wrap}.privacy{margin-bottom:25px}}
+main:has(#work:not([hidden])){width:96%;margin:22px auto}
+#summary{margin-bottom:15px;max-width:1050px}
+.layout{grid-template-columns:245px minmax(0,1fr);align-items:start}
+.side{max-height:76vh}
+.side h3{cursor:pointer;overflow-wrap:anywhere}
+.content{padding:16px}
+#title{font-size:18px}
+#meaning{margin-bottom:6px}
+.chips:empty{display:none}
+#tabs{display:flex;gap:5px;overflow:auto;padding:4px 0 8px}
+#tabs button{white-space:nowrap;padding:6px 12px;font-size:13px}
+#tabs .active{border-color:#81b59f;color:#105d45}
+.tools{margin:0 0 8px;flex-wrap:nowrap}
+#value{margin:0 0 0 6px;max-height:65px;overflow:auto}
+.grid{position:relative;height:54vh;min-height:310px;max-height:none;overflow:auto;overscroll-behavior:contain;overflow-anchor:none}
+#viewport{position:sticky;left:0;top:0;overflow:hidden;background:white;font-size:13px}
+#bodyCells,#numbers,#letters{position:absolute;left:73px;top:29px}
+#viewport div>div,#corner{position:absolute;width:122px;height:29px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:3px 8px;border:1px solid transparent;border-right-color:#e0e7e2;border-bottom-color:#e0e7e2}
+#numbers>div,#letters>div,#corner{background:#eff3ef;text-align:center;color:#53685e;font-size:12px;line-height:21px}
+#numbers,#corner{left:0}
+#viewport #numbers>div,#corner{width:73px}
+#letters,#corner{top:0}
+#bodyCells>div{cursor:cell}
+#bodyCells .hit{background:#def2e6}
+#bodyCells .head{background:#b8e2cd;font-weight:650}
+#bodyCells .pending{opacity:.6}
+#bodyCells>div:hover,#bodyCells .focus{outline:2px solid #168658;outline-offset:-2px}
+@media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}.side{max-height:175px}.content{padding:10px}.grid{height:48vh}#value{font-size:12px}}
+
+#nav{display:flex;gap:6px;margin-right:auto;margin-left:22px}
+#nav a{padding:8px 14px;font-size:14px;border-radius:9px;color:var(--dim);font-weight:550}
+#nav a:hover,#nav a[aria-current]{background:#e3f2e9;color:var(--green)}
+#history{max-width:850px;margin:7vh auto}
+#history p{margin:10px 0 25px}
+.run{display:flex;align-items:center;width:100%;text-align:left;padding:20px;gap:15px;border-radius:14px;margin-bottom:12px}
+.run strong{overflow-wrap:anywhere;font-size:16px}
+.run small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.run .icon{flex-shrink:0}
+.run .arrow{margin-left:auto;color:var(--green);font-size:20px}
+@media(max-width:740px){header{height:auto;padding:10px 3%;flex-wrap:wrap;gap:6px}#nav{order:3;margin:0;width:100%}#nav a{flex:1;text-align:center}.run{padding:12px;gap:10px}}
+
+#decoder{max-width:760px;margin:7vh auto;text-align:center}
+#decoder p{margin:12px 0 24px}
+#decoder .panel{padding:30px}
+#decoder .flex{justify-content:center;flex-wrap:wrap}
+#decodeName{overflow-wrap:anywhere}
+#decodeDrop{text-align:center}
+#decoded small{display:block;margin:18px auto;max-width:510px}
+.run{background:white;border:1px solid var(--line);flex-wrap:wrap}
+.runLink{display:flex;gap:14px;align-items:center;flex:1;min-width:190px}
+.runLink:hover strong{color:var(--green);text-decoration:underline}
+.run .btn{font-size:13px;padding:9px 11px}
+@media(max-width:740px){#nav{gap:0}#nav a{padding:8px 3px;font-size:13px;white-space:nowrap;flex:auto}.runLink{flex-basis:100%}.run .btn{flex:auto;text-align:center;font-size:12px;padding:9px 4px}}
+[hidden]{display:none!important}
+#pdfPages{height:66vh;overflow:auto;position:relative;background:#e8ece8;padding:14px;text-align:center}
+.pdfPage{position:relative;background:white;box-shadow:0 1px 5px #0002;margin:auto;max-width:1100px}
+.pdfPage img{width:100%;height:100%;display:block}
+.mark{position:absolute;outline:2px solid #13865f;outline-offset:4px;background:#ffdb512f;pointer-events:none}
+#pdfPages small{display:block;margin:6px 0 15px;color:var(--dim)}
+#pdfTools{margin-bottom:12px;flex-wrap:wrap}
+#pdfTools .flex{flex-wrap:wrap}
+#pdfTools select,#pdfRail input{min-width:0;max-width:100%;border:1px solid var(--line);padding:7px;border-radius:7px;background:white}
+#pdfRail input{width:100%;margin-bottom:10px}
+#pdfKinds{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+#pdfKinds button{width:auto;font-size:12px;padding:6px 8px;margin:0;border:1px solid var(--line)}
+#pdfRail button.active,#pdfKinds button[aria-pressed=true]{background:#e1f3e8;color:var(--green)}
+</style>
+<header><a href="/" class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#11674e"/><path d="M8 8H24V14H8ZM8 17H15V24H8Z" fill="#fff"/><path d="M18 17H24V24H18Z" fill="#a9e9a4"/></svg>docIR</a><nav id="nav"><a id="newTab" href="/">Encoder</a><a id="runsTab" href="/?runs">Completed runs</a><a id="decoderTab" href="/?decoder">Decoder</a></nav><div class="flex"><span id="status">Connecting</span><button onclick="details()" class="plain">Technical details ↗</button></div></header>
+<main>
+<div id="error" hidden role="alert"></div>
+<section id="history" hidden><h1>Completed runs</h1><p>Saved on this computer. Reopen any document without using API credits.</p><div id="runs" aria-live="polite">Loading…</div></section>
+<section id="decoder" hidden>
+<h1>Decode an IR file</h1><p>Preview your JSON or rebuild an Excel file or PDF locally. No API calls.</p>
+<div class="drop" id="decodeDrop"><div><h2>Drop your .ir.json file here</h2><p>docIR 1.0 · up to 256 MB</p><button class="primary" onclick="$('jsonFile').click()">Choose JSON</button></div></div>
+<input type="file" hidden id="jsonFile" accept=".json,application/json"><p id="decodeStatus" role="status"></p>
+<div class="panel" id="decoded" hidden><h2 id="decodeName"></h2><p id="decodeInfo"></p>
+<div class="flex"><button onclick="decoderPreview()">Preview document</button><a class="btn" id="original">Download original Excel</a><button id="rebuild" class="primary">Build Excel from JSON</button></div>
+<small>Build uses the JSON values, formulas and merged ranges. Formatting, charts and advanced Excel features are omitted. Choose the original for an exact copy when available.</small>
+<a class="plain" href="/?decoder">Choose another file</a></div></section>
+<section id="home">
+<h1>Explore a document</h1>
+<p>Find tables, notes and connections across sheets and PDF pages.</p>
+<div class="drop" id="drop">
+<svg viewBox="0 0 230 182" fill="none" aria-hidden="true">
+<g transform="rotate(-10 110 90)"><rect x="33" y="20" width="148" height="135" rx="10" fill="#dceee1" stroke="#9bc6b1"/></g>
+<g transform="rotate(5 117 91)"><rect x="47" y="20" width="147" height="139" rx="10" fill="white" stroke="#669e88"/><rect x="60" y="34" width="50" height="6" rx="3" fill="#13674f"/><path d="M60 51H181V99H60Z" fill="#eef6ee"/><path d="M60 51H181V63H60Z" fill="#a1d2af"/><path d="M60 51H181V99H60ZM60 63H181M60 75H181M60 87H181M105 51V99M143 51V99" stroke="#79ad96"/><path d="M60 116H111M60 126H97M60 136H105" stroke="#c2d6ca" stroke-width="4" stroke-linecap="round"/><path d="M135 142V128M148 142V115M161 142V122M174 142V108" stroke="#3f9771" stroke-width="8"/></g>
+<circle cx="176" cy="102" r="27" fill="#fff" fill-opacity=".66" stroke="#135942" stroke-width="5"/><path d="M196 122L216 142" stroke="#135942" stroke-width="9" stroke-linecap="round"/><path d="M21 42V66M9 54H33M197 9V23M190 16H204" stroke="#72aa85" stroke-width="3" stroke-linecap="round"/></svg>
+<div><h2>Drop an Excel file or digital PDF here</h2><p>Excel or PDF up to 64 MB · JSON up to 256 MB</p><button class="primary" onclick="$('file').click()">↑ &nbsp; Choose file</button><input hidden id="file" type="file" accept=".pdf,.xlsx,.json,.docir,.partial"></div></div>
+<small class="privacy">Digital PDFs send selected native text and positions to OpenAI. No OCR.<br>Excel imports and samples send selected cells, including hidden data, to OpenAI.<br>Saved JSON and .docir files reopen locally. Only open files you trust.</small>
+<h3 style="text-align:left">Try a sample workbook</h3><div class="examples" id="examples"></div>
+</section>
+<section id="wait" hidden aria-live="polite"><div class="spinner"></div><h2>Reading your document</h2><p id="progress"></p></section>
+<section id="work" hidden>
+<div class="flex between"><h1 id="name"></h1><div class="flex"><button hidden id="backDecode" onclick="show('decoder')">Back to decoder</button><button onclick="location.href='/'">New file</button><a class="btn" id="xlsx">Restore Excel</a><a class="btn primary" id="ir">Download JSON ↓</a></div></div>
+<p id="summary"></p><div class="layout"><aside class="panel side" id="side"></aside><article class="panel content"><h2 id="title"></h2><p id="meaning"></p><div class="chips" id="chips"></div>
+<form class="tools" id="jump"><input aria-label="Go to cell" id="address" value="A1"><button>Go</button><div id="value"></div></form>
+<div class="grid" id="grid" tabindex="0" aria-label="Worksheet"><div id="surface"><div id="viewport"><div id="bodyCells"></div><div id="letters"></div><div id="numbers"></div><div id="corner"></div></div></div></div>
+<nav id="tabs" aria-label="Sheets"></nav></article></div>
+<div class="layout" id="pdfView" hidden><aside id="pdfRail" class="panel side"></aside><article class="panel content"><div id="pdfTools" class="flex"></div><div id="pdfPages"></div></article></div>
+</section></main>
+<dialog id="dialog"><div class="flex between"><h2>Technical details</h2><button onclick="$('dialog').close()">Close</button></div><p id="stats"></p><pre id="raw"></pre></dialog>
+<script>
+const $=id=>document.getElementById(id),show=id=>['home','work','wait','history','decoder'].forEach(k=>$(k).hidden=k!==id)
+let statusInfo={},doc,region,started
+async function fetchOk(url,opt){let r=await fetch(url,opt);if(!r.ok)throw Error(await r.text());return r}
+if(!new URLSearchParams(location.search).has('decoder'))fetchOk('/status').then(r=>r.json()).then(x=>{statusInfo=x;$('status').textContent=x.ready?'OpenAI configured':'Key required';$('status').className=x.ready?'':'bad'})
+function details(){if(doc?.document?.format==='pdf'){
+ $('stats').textContent=doc.review.model+' · '+doc.review.summary
+ $('raw').textContent=JSON.stringify({document:doc.document,review:doc.review,pages:doc.pages.map(({preview,...p})=>p)},null,2);$('dialog').showModal();return}
+ if(new URLSearchParams(location.search).has('decoder')){
+ $('stats').textContent='Local decoder · No API requests'
+ $('raw').textContent=doc?JSON.stringify(doc,null,2):'Open a docIR 1.0 JSON file to view its structure.';$('dialog').showModal();return}
+ let u=doc?.review.usage||[];$('stats').textContent=doc?doc.review.model+' · '+u.length+' requests · '+u.reduce((n,i)=>n+i.total_tokens,0).toLocaleString()+' tokens · '+doc.seconds+' s':'A configured OpenAI model is required for every import.';$('raw').textContent=JSON.stringify(doc||statusInfo,null,2);$('dialog').showModal()}
+for(const [id,title,label,path] of [
+['sales','Quarterly sales','Split tables and a note','M3 4H21V20H3ZM3 10H21M3 15H21M10 10V20'],
+['forecast','Balance adjustments','Instructions on another sheet','M7 3H20V17H7ZM16 17V21H3V7H7M10 8H17M10 12H15'],
+['matrix','Sensor matrix','16,384 columns and 10,005 rows','M3 4H21V20H3ZM3 9H21M3 14H21M9 4V20M15 4V20'],
+['edges','Distant readings','Opposite ends of a sheet','M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M10 10H14V14H10Z']]){
+let b=document.createElement('button');b.className='example';b.innerHTML='<span class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"><path d="'+path+'"/></svg></span><b>'+title+'<span>↗</span></b><small>'+label+'</small>';b.onclick=()=>load(null,id,title+'.xlsx');$('examples').append(b)}
+function fail(e){$('error').hidden=false;$('error').textContent=e.message}
+async function load(file,id,name=file.name,runId=null){
+ $('error').hidden=true;show('wait');started=Date.now()
+ let saved=!!runId||/\.(json|docir|partial)$/i.test(name)
+ const tick=()=>{$('progress').textContent=(saved?'Reopening locally · ':'Reviewing with OpenAI · ')+Math.floor((Date.now()-started)/1000)+'s'};tick();let timer=setInterval(tick,1000)
+ try{if(!saved&&!/[.](xlsx|pdf)$/i.test(name))throw Error('Choose Excel or a digital PDF.')
+ if(runId){doc=await(await fetchOk('/run/'+runId)).json()}else{
+ let data=file||await(await fetchOk('/demo/'+id)).blob()
+ if(data.size>(/\.json$/i.test(name)?268435456:67108864))throw Error('Upload limit is 256 MB for JSON and 64 MB for other files.')
+ doc=await(await fetchOk(saved?'/open':'/import',{method:'POST',headers:{'X-DocIR':'1','X-Workbook-Name':encodeURIComponent(name)},body:data})).json()}
+ $('ir').textContent=doc.pending?'Save checkpoint ↓':'Download JSON ↓'
+ doc.seconds=saved?'Local reopen in '+((Date.now()-started)/1000).toFixed(1):((Date.now()-started)/1000).toFixed(1)
+ $('name').textContent=name;$('summary').textContent=doc.review.summary
+ for(let k of ['ir','xlsx']){$(k).href='/'+k+'/'+doc.id;$(k).download=name.replace(/(?:\.ir)?\.[^.]+$/i,'')+(k==='ir'?(doc.pending?'.partial':'.ir.json'):'.restored.xlsx')}
+ if(doc.document?.format==='pdf'){
+ $('xlsx').textContent='Download original PDF';$('xlsx').download=fileBase(name)+'.original.pdf';$('xlsx').href='/pdf/'+doc.id
+ return pdfView()}
+ displayWorkbook()
+ }catch(e){fail(e);show(runId?'history':'home')}finally{clearInterval(timer);$('file').value=''}
+}
+$('file').onchange=e=>{if(e.target.files.length)load(e.target.files[0])}
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');if(e.dataTransfer.files.length)load(e.dataTransfer.files[0])}
+function displayWorkbook(){
+ $('tabs').replaceChildren()
+ $('side').replaceChildren()
+ doc.sheets.forEach((s,i)=>{let h=document.createElement('h3');h.textContent=s.name;$('side').append(h);let tab=document.createElement('button');tab.textContent=s.name;tab.onclick=h.onclick=()=>openSheet(i);$('tabs').append(tab)
+ let items=doc.review.regions.filter(v=>v.sheet===i)
+ if(!items.length)items=[{sheet:i,title:s.count?s.count.toLocaleString()+' cells':'Empty sheet',kind:'sheet',ranges:[],boxes:[],headers:[],meaning:s.count?'Review pending':'No populated cells.'}]
+ for(let item of items){let b=document.createElement('button');b.dataset.idx=doc.review.regions.indexOf(item);b.textContent=item.title;let small=document.createElement('small');small.textContent=item.kind+' · '+item.ranges.join(', ');b.append(small);b.onclick=()=>{document.querySelectorAll('.side button').forEach(t=>t.classList.toggle('active',t===b));openSheet(i,item);if(innerWidth<=740)$('title').scrollIntoView({block:'start'})};$('side').append(b)}})
+ show('work');openSheet(0)
+}
+function letter(c){let a='';while(c){c--;a=String.fromCharCode(65+c%26)+a;c=Math.floor(c/26)}return a}
+function pos(x){let a=x.trim().toUpperCase().match(/^([A-Z]{1,3})([1-9]\d{0,6})$/);if(!a)return;return [+a[2],[...a[1]].reduce((n,l)=>26*n+l.charCodeAt(0)-64,0)]}
+const grid=$('grid'), surface=$('surface'), viewport=$('viewport')
+const W=122,H=29,L=73,T=29,cache=new Map()
+let sheet=0,nrows,ncols,scale=1,activeCell='',frame=0,previous='',headers=[]
+function rangeBox(a){let [x,y=x]=a.split(':');return [...pos(x),...pos(y)]}
+function openSheet(i,item=null){
+ sheet=i;region=item;activeCell=''
+ const meta=doc.sheets[i]
+ $('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i))
+ $('side').querySelectorAll('button').forEach(b=>b.classList.toggle('active',!!item&&doc.review.regions[b.dataset.idx]===item))
+ $('title').textContent=item?.title||meta.name
+ $('meaning').textContent=item?.meaning||(doc.pending?'Review pending · '+meta.count.toLocaleString()+' populated cells':doc.review.sheetSummaries?.[i]||'Select an item on the left to highlight it here.')
+ $('chips').replaceChildren()
+ headers=(item?.headers||[]).map(rangeBox)
+ item?.ranges.forEach((a,k)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>view(...item.boxes[k]);$('chips').append(b)})
+ for(const edge of doc.review.links||[]){
+  let other=doc.review.regions[edge.to]
+  if(!item||doc.review.regions[edge.from]!==item||!other)continue
+  let b=document.createElement('button');b.textContent=edge.relation.replaceAll('_',' ')+' → '+other.title
+  b.onclick=()=>$('side').querySelector('button[data-idx="'+edge.to+'"]').click();$('chips').append(b)
+ }
+ if(item){let b=document.createElement('button');b.textContent='Clear highlight ×';b.onclick=()=>{let x=grid.scrollLeft,y=grid.scrollTop;openSheet(i);grid.scrollTo(x,y)};$('chips').append(b)}
+ nrows=Math.max(40,meta.rows);ncols=Math.max(16,meta.cols)
+ for(const merge of meta.merges||[]){const end=pos(merge.split(':').pop());if(end){nrows=Math.max(nrows,end[0]);ncols=Math.max(ncols,end[1])}}
+ $('value').textContent='Select a cell to see its full value or formula.'
+ view(...(item?.boxes[0]||[1,1]))
+}
+function size(){
+ const height=nrows*H+T
+ surface.style.width=(ncols*W+L)+'px'
+ surface.style.height=Math.min(15000000,height)+'px'
+ viewport.style.width=grid.clientWidth+'px';viewport.style.height=grid.clientHeight+'px'
+ scale=Math.max(1,(height-grid.clientHeight)/Math.max(1,surface.offsetHeight-grid.clientHeight))
+ previous='';schedule()
+}
+function view(r,c){
+ nrows=Math.max(nrows,r);ncols=Math.max(ncols,c)
+ size();$('address').value=letter(c)+r
+ grid.scrollTo(Math.max(0,c-2)*W,Math.round(Math.max(0,r-3)*H/scale))
+ schedule()
+}
+$('jump').onsubmit=e=>{e.preventDefault();let a=pos($('address').value);if(a&&a[0]<=1048576&&a[1]<=16384)view(...a);else $('value').textContent='Enter an address between A1 and XFD1048576.'}
+function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
+grid.addEventListener('scroll',schedule)
+new ResizeObserver(()=>{if(doc&&nrows)size()}).observe(grid)
+function loadTile(r,c){
+ const key=[doc.id,sheet,r,c].join('/')
+ if(cache.has(key))return cache.get(key)
+ const entry={cells:new Map(),pending:true}
+ cache.set(key,entry)
+ if(decoded)return localTile(entry,r,c)
+ fetchOk('/view/'+key).then(res=>res.json()).then(data=>{
+  for(const a of data)entry.cells.set(a[0]+','+a[1],a)
+  entry.pending=false
+  while(cache.size>64)cache.delete(cache.keys().next().value)
+  previous='';schedule()
+ }).catch(e=>{cache.delete(key);fail(e)})
+ return entry
+}
+function paint(){
+ frame=0
+ if(!doc||!nrows)return
+ const y=grid.scrollTop*scale,x=grid.scrollLeft
+ const first=Math.floor(y/H)+1,left=Math.floor(x/W)+1
+ const last=Math.min(nrows,first+Math.ceil(grid.clientHeight/H)),right=Math.min(ncols,left+Math.ceil(grid.clientWidth/W))
+ const sig=[sheet,first,left,last,right].join()
+ $('bodyCells').style.transform='translate('+(-x%W)+'px,'+(-y%H)+'px)'
+ $('letters').style.transform='translateX('+(-x%W)+'px)'
+ $('numbers').style.transform='translateY('+(-y%H)+'px)'
+ if(sig===previous)return
+ previous=sig
+ const cells=document.createDocumentFragment(),numbers=document.createDocumentFragment(),letters=document.createDocumentFragment()
+ function add(parent,text,i,j){
+  const el=document.createElement('div');el.style.left=(j*W)+'px';el.style.top=(i*H)+'px';el.textContent=text;parent.append(el);return el
+ }
+ for(let j=left;j<=right;j++)add(letters,letter(j),0,j-left)
+ for(let i=first;i<=last;i++){
+  add(numbers,i,i-first,0)
+  for(let j=left;j<=right;j++){
+   let tile=loadTile(i-(i-1)%30,j-(j-1)%12)
+   const a=tile.cells.get(i+','+j),address=letter(j)+i
+   const el=add(cells,a?(a[2]||(a[3]?'='+a[3]:'')):'',i-first,j-left)
+   el.dataset.cell=address
+   const inside=([r,c,b,d])=>r<=i&&i<=b&&c<=j&&j<=d
+   const box=region?.boxes.find(inside)
+   if(box){
+    el.className=headers.some(inside)?'hit head':'hit'
+    const [r,c,b,d]=box
+    el.style.borderColor=[i===r,j===d,i===b,j===c].map((on,k)=>on?'#168658':k===1||k===2?'#bddbcc':'transparent').join(' ')
+   }
+   if(tile.pending)el.classList.add('pending')
+   if(activeCell===address)el.classList.add('focus')
+   el.onclick=()=>{
+    activeCell=address;$('address').value=address
+    $('value').textContent=address+'  ·  '+(a?a[2]+(a[3]?'  ='+a[3]:''):tile.pending?'Loading…':'Empty')
+    previous='';schedule()
+   }
+  }
+ }
+ $('bodyCells').replaceChildren(cells);$('numbers').replaceChildren(numbers);$('letters').replaceChildren(letters)
+}
+async function historyPage(){
+ show('history')
+ try{
+ const runs=await(await fetchOk('/runs')).json()
+ $('runs').textContent=runs.length?'':'No completed runs yet. Open a workbook to get started.'
+ for(const run of runs){
+  let name=run.name
+  try{name=decodeURIComponent(name)}catch{}
+  const b=document.createElement('div');b.className='run'
+  b.innerHTML='<a class="runLink"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4H21V20H3ZM3 10H21M3 15H21M10 10V20"/></svg></span><span><strong></strong><small></small></span></a>'
+  b.querySelector('strong').textContent=name
+  b.querySelector('small').textContent=[run.pages?run.pages+' pages':run.sheets+' sheet'+(run.sheets===1?'':'s'),run.tables+' table'+(run.tables===1?'':'s'),...(run.figures?[run.figures+' figures']:[]),new Date(run.time).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})].join(' · ')
+  b.querySelector('.runLink').href='/?run='+run.id
+  for(const [route,label,ext] of [['ir','Download JSON','.ir.json'],run.pages?['pdf','Download original PDF','.original.pdf']:['xlsx','Download original Excel','.original.xlsx']]){
+   const link=document.createElement('a');link.href='/'+route+'/'+run.id;link.className='btn';link.download=fileBase(name)+ext;link.textContent=label;b.append(link)
+  }
+  $('runs').append(b)
+  if(query.get('run')===run.id)load(null,null,name,run.id)
+ }
+ }catch(e){fail(e);$('runs').textContent='Unable to load saved runs.'}
+}
+const fileBase=name=>name.replace(/(?:\.ir)?\.[^.]+$/i,'')
+let decoded=null,originalUrl='',rebuiltUrl=''
+function assertIR(condition,message){if(!condition)throw Error(message)}
+function validatePackage(p){
+ assertIR(p?.version==='1.0'&&p.document?.format==='xlsx'&&Array.isArray(p.sheets)&&p.sheets.length&&Array.isArray(p.elements)&&Array.isArray(p.relationships)&&p.cells&&JSON.stringify(p.cellFields)==='["row","column","value","type","formula","style"]','Choose a docIR 1.0 JSON file.')
+ const sheets=new Map(),names=new Set(),ids=new Map()
+ let count=0
+ const valid=(r,c)=>Number.isInteger(r)&&Number.isInteger(c)&&r>0&&r<=1048576&&c>0&&c<=16384
+ const box=a=>{
+  assertIR(typeof a==='string'&&/^[A-Z]{1,3}[1-9]\d{0,6}(:[A-Z]{1,3}[1-9]\d{0,6})?$/.test(a),'Invalid cell range.')
+  const b=rangeBox(a)
+  assertIR(valid(b[0],b[1])&&valid(b[2],b[3])&&b[2]>=b[0]&&b[3]>=b[1],'Range outside the Excel grid.')
+  return b
+ }
+ for(const [i,s] of p.sheets.entries()){
+  assertIR(s.id==='S'+(i+1)&&Array.isArray(p.cells[s.id])&&typeof s.name==='string'&&s.name.length&&s.name.length<=31&&!/[\\/:?*\[\]\x00-\x1f]|^'|'$/.test(s.name)&&!names.has(s.name.toLowerCase()),'Invalid sheet name, ID or cell list.')
+  names.add(s.name.toLowerCase());sheets.set(s.id,i)
+  assertIR(['visible','hidden','veryHidden'].includes(s.state||'visible')&&Array.isArray(s.merges),'Invalid sheet metadata.')
+  s.merges.forEach(box)
+  let last=0
+  s.rows=0;s.cols=0;s.count=p.cells[s.id].length;count+=s.count
+  for(const cell of p.cells[s.id]){
+   assertIR(Array.isArray(cell)&&cell.length===6,'Invalid cell record.')
+   const [r,c,v,t,f]=cell
+   assertIR(valid(r,c)&&r*16384+c>last,'Cells must be unique and sorted by row and column.')
+   assertIR(typeof v==='string'&&typeof f==='string'&&['','n','s','str','inlineStr','b','e','d'].includes(t)&&!/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(v+f),'Invalid cell value, formula or type.')
+   if(!f&&['','n'].includes(t))assertIR(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?$/.test(v)&&Number.isFinite(Number(v)),'Invalid numeric value at '+s.name+' '+letter(c)+r+'.')
+   if(!f&&t==='b')assertIR(v==='0'||v==='1','Boolean values must be 0 or 1.')
+   last=r*16384+c;s.rows=r;s.cols=Math.max(s.cols,c)
+  }
+ }
+ assertIR(p.sheets.some(s=>!s.state||s.state==='visible')&&Object.keys(p.cells).length===sheets.size,'Check sheet visibility and cell lists.')
+ const regions=p.elements.map((e,i)=>{
+  assertIR(typeof e.id==='string'&&!ids.has(e.id)&&sheets.has(e.sheet)&&Array.isArray(e.ranges)&&e.ranges.length&&Array.isArray(e.headers),'Invalid element or sheet reference.')
+  ids.set(e.id,i);e.headers.forEach(box)
+  return {...e,sheet:sheets.get(e.sheet),boxes:e.ranges.map(box)}
+ })
+ const links=p.relationships.map(l=>{
+  assertIR(ids.has(l.from)&&ids.has(l.to)&&typeof l.relation==='string','Invalid relationship.')
+  return {...l,from:ids.get(l.from),to:ids.get(l.to)}
+ })
+ return {count,review:{...p.document.review,usage:[],model:'Local decoder',regions,links}}
+}
+const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+async function decodeFile(file){
+ if(!file)return
+ $('error').hidden=true;$('decoded').hidden=true;$('decodeDrop').hidden=false
+ $('decodeStatus').textContent='Reading JSON…'
+ try{
+  assertIR(file.size<=268435456,'JSON exceeds 256 MiB.')
+  const p=JSON.parse(await file.text())
+  if(p.document?.format==='pdf')return decodePdf(p,file)
+  const result=validatePackage(p)
+  const base=fileBase(file.name)
+  if(originalUrl)URL.revokeObjectURL(originalUrl)
+  if(rebuiltUrl)URL.revokeObjectURL(rebuiltUrl)
+  originalUrl='';rebuiltUrl=''
+  if(p.originalXlsxBase64){
+   const raw=atob(p.originalXlsxBase64)
+   assertIR(raw.startsWith('PK\x03\x04')&&raw.includes('xl/workbook.xml'),'Invalid embedded Excel archive.')
+   const bytes=new Uint8Array(raw.length)
+   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+   originalUrl=URL.createObjectURL(new Blob([bytes],{type:mime}))
+  }
+  delete p.originalXlsxBase64
+  decoded={cells:p.cells,name:file.name,base}
+  doc={id:'local',sheets:p.sheets,objects:p.document.objects,review:result.review,seconds:'0'}
+  cache.clear();nrows=0;region=null
+  $('decodeName').textContent=file.name
+  $('decodeInfo').textContent=[p.sheets.length+' sheets',result.review.regions.filter(x=>x.kind==='table').length+' tables',result.count.toLocaleString()+' cells'].join(' · ')
+  $('original').hidden=!originalUrl;$('original').href=originalUrl;$('original').download=base+'.original.xlsx'
+  $('decodeDrop').hidden=true;$('decoded').hidden=false
+ }catch(e){decoded=null;doc=null;fail(e)}
+ finally{$('decodeStatus').textContent='';$('jsonFile').value=''}
+}
+$('jsonFile').onchange=e=>decodeFile(e.target.files[0])
+$('decodeDrop').ondragover=e=>{e.preventDefault();$('decodeDrop').classList.add('over')}
+$('decodeDrop').ondragleave=()=>$('decodeDrop').classList.remove('over')
+$('decodeDrop').ondrop=e=>{e.preventDefault();$('decodeDrop').classList.remove('over');decodeFile(e.dataTransfer.files[0])}
+function decoderPreview(){
+ $('ir').hidden=true;$('xlsx').hidden=true;$('backDecode').hidden=false
+ $('name').textContent=decoded.name;if(decoded.pdf)return pdfView();$('summary').textContent='Preview of JSON cells · Formula results may reflect the last Excel calculation.'
+ displayWorkbook()
+}
+function localTile(entry,r,c){
+ const rows=decoded.cells[doc.sheets[sheet].id]
+ let lo=0,hi=rows.length
+ while(lo<hi){let mid=(lo+hi)>>1;if(rows[mid][0]<r)lo=mid+1;else hi=mid}
+ for(let i=lo;i<rows.length&&rows[i][0]<r+30;i++){
+  const [y,x,v,t,f,s]=rows[i]
+  if(x>=c&&x<c+12)entry.cells.set(y+','+x,[y,x,v,f,t,s])
+ }
+ entry.pending=false
+ while(cache.size>64)cache.delete(cache.keys().next().value)
+ return entry
+}
+// Build an independent OOXML archive using native browser compression.
+const crcTable=Uint32Array.from({length:256},(_,n)=>{
+ for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0)
+ return n
+})
+function record(...fields){
+ const b=new Uint8Array(fields.reduce((n,x)=>n+(Array.isArray(x)?4:2),0)),v=new DataView(b.buffer)
+ let offset=0
+ for(const x of fields){
+  if(Array.isArray(x)){v.setUint32(offset,x[0],true);offset+=4}
+  else{v.setUint16(offset,x,true);offset+=2}
+ }
+ return b
+}
+async function makeArchive(parts){
+ const body=[],directory=[],enc=new TextEncoder()
+ let offset=0
+ for(const [path,content] of parts){
+  const name=enc.encode(path),source=new Blob(content),stream=source.stream()
+  let crc=-1,method=0,data=source
+  const checker=new TransformStream({transform(block,controller){
+   for(const byte of block)crc=(crc>>>8)^crcTable[(crc^byte)&255]
+   controller.enqueue(block)
+  }})
+  let compressor
+  try{compressor=new CompressionStream('deflate-raw')}catch{}
+  const checked=stream.pipeThrough(checker)
+  if(compressor){method=8;data=await new Response(checked.pipeThrough(compressor)).blob()}
+  else await checked.pipeTo(new WritableStream())
+  const common=[20,0,method,0,33,[crc^-1],[data.size],[source.size],name.length,0]
+  const head=record([0x04034b50],...common)
+  body.push(head,name,data)
+  directory.push(record([0x02014b50],20,...common,0,0,0,[0],[offset]),name)
+  offset+=head.length+name.length+data.size
+ }
+ const end=record([0x06054b50],0,0,parts.length,parts.length,[directory.reduce((n,b)=>n+b.length,0)],[offset],0)
+ return new Blob([...body,...directory,end],{type:mime})
+}
+const xml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll('\r','&#13;')
+function sheetXml(s,ns){
+ const parts=['<worksheet xmlns="'+ns+'"><sheetData>']
+ let row=0,chunk=''
+ for(const [r,c,v,t,f] of decoded.cells[s.id]){
+  if(r!==row){if(row)chunk+='</row>';chunk+='<row r="'+r+'">';row=r}
+  chunk+='<c r="'+letter(c)+r+'"'
+  if(f)chunk+='><f>'+xml(f)+'</f></c>'
+  else if(['s','inlineStr','str'].includes(t))chunk+=' t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>'
+  else chunk+=' t="'+(t||'n')+'"><v>'+xml(v)+'</v></c>'
+  if(chunk.length>262144){parts.push(chunk);chunk=''}
+ }
+ parts.push(chunk+(row?'</row>':'')+'</sheetData>')
+ if(s.merges.length)parts.push('<mergeCells count="'+s.merges.length+'">'+s.merges.map(a=>'<mergeCell ref="'+a+'"/>').join('')+'</mergeCells>')
+ parts.push('</worksheet>')
+ return [new Blob(parts)]
+}
+async function rebuild(){
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships'
+ const parts=[],tabs=[],links=[],types=[]
+ for(const [i,s] of doc.sheets.entries()){
+  const k=i+1,path='worksheets/sheet'+k+'.xml'
+  tabs.push('<sheet name="'+xml(s.name)+'" state="'+(s.state||'visible')+'" sheetId="'+k+'" r:id="rId'+k+'"/>')
+  links.push('<Relationship Id="rId'+k+'" Type="'+rel+'/worksheet" Target="'+path+'"/>')
+  types.push('<Override PartName="/xl/'+path+'" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>')
+  parts.push(['xl/'+path,sheetXml(s,ns)])
+ }
+ parts.push(['[Content_Types].xml',['<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',...types,'</Types>']],
+ ['_rels/.rels',['<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>']],
+ ['xl/_rels/workbook.xml.rels',['<Relationships xmlns="'+pkg+'">',...links,'</Relationships>']],
+ ['xl/workbook.xml',['<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>',...tabs,'</sheets><calcPr fullCalcOnLoad="1"/></workbook>']])
+ return makeArchive(parts)
+}
+$('rebuild').onclick=async()=>{
+ if(decoded.pdf)return buildPdf()
+ const b=$('rebuild');b.disabled=true;b.textContent='Building Excel…'
+ try{
+  if(!rebuiltUrl)rebuiltUrl=URL.createObjectURL(await rebuild())
+  const a=document.createElement('a');a.href=rebuiltUrl;a.download=decoded.base+'.rebuilt.xlsx';a.click()
+ }catch(e){fail(e)}finally{b.disabled=false;b.textContent='Build Excel from JSON'}
+}
+
+function pdfView(){
+ show('work')
+ document.querySelector('#work .layout').hidden=true
+ $('pdfView').hidden=false
+ $('summary').textContent=doc.review.summary
+ const rail=$('pdfRail'),pages=$('pdfPages'),tools=$('pdfTools')
+ rail.replaceChildren();pages.replaceChildren();tools.replaceChildren()
+ const nodes=[],add=(parent,tag,label)=>{const n=document.createElement(tag);n.textContent=label;parent.append(n);return n}
+ doc.pages.forEach((p,i)=>{
+  const n=add(pages,'div','');nodes.push(n);n.className='pdfPage';n.style.aspectRatio=p.width+'/'+p.height
+  const img=add(n,'img','');img.loading='lazy';img.alt='Page '+(i+1);img.src='data:image/jpeg;base64,'+p.preview
+  add(pages,'small','Page '+(i+1)+(p.unsupported?' · Unsupported content':''))
+ })
+ function jump(locations,idx){
+  pages.querySelectorAll('.mark').forEach(n=>n.remove())
+  locations.forEach(({page,box},i)=>{
+   const p=doc.pages[page-1],n=nodes[page-1],r=add(n,'div','');r.className='mark'
+   const [x,y,w,h]=box
+   Object.assign(r.style,{left:x/p.width*100+'%',top:y/p.height*100+'%',width:w/p.width*100+'%',height:h/p.height*100+'%'})
+   if(idx===i)pages.scrollTop=n.offsetTop+r.offsetTop-26
+  })
+ }
+ function select(item,b){
+  for(const el of rail.querySelectorAll('button[data-search]'))el.classList.toggle('active',el===b)
+  tools.replaceChildren()
+  const locs=add(tools,'div','');locs.className='flex'
+  function links(ls){
+   locs.replaceChildren()
+   for(const [i,l] of ls.entries())add(locs,'button','Page '+l.page).onclick=()=>jump(ls,i)
+   jump(ls,0)
+  }
+  links(item.fragments)
+  if(item.kind==='figure'||item.kind==='image'){
+   const f=item.fragments[0],idx=item.asset??doc.pages[f.page-1].atoms[f.atoms[0]]?.asset
+   const bytes=doc.assets[idx]
+   if(bytes){
+    const ext=bytes.startsWith('iVBOR')?'png':'jpg'
+    const link=add(tools,'a','Download image ↓');link.className='btn'
+    link.download='page-'+f.page+'-'+item.title.replace(/[^a-z0-9]+/gi,'-').slice(0,70)+'.'+ext
+    link.href='data:image/'+(ext==='png'?'png':'jpeg')+';base64,'+bytes
+   }
+   if(item.source==='raster')add(tools,'small','Detected from image layout · No OCR')
+  }
+  if(item.records?.length){
+   const pick=add(tools,'select','');pick.setAttribute('aria-label','Highlight record')
+   add(pick,'option','All '+item.records.length+' records')
+   item.records.forEach((r,i)=>add(pick,'option',(i+1)+' · '+Object.values(r.cells).map(c=>c.text).filter(Boolean).join(' / ').slice(0,85)))
+   pick.onchange=()=>links(item.records[pick.selectedIndex-1]?.locations||item.fragments)
+  }
+ }
+ const kinds=add(rail,'div','');kinds.id='pdfKinds'
+ let active=''
+ const filter=add(rail,'input','');filter.placeholder='Search document';filter.type='search'
+ filter.oninput=()=>{for(const b of rail.querySelectorAll('button[data-search]'))b.hidden=!!(active&&b.dataset.kind!==active)||!b.dataset.search.includes(filter.value.toLowerCase())}
+ for(const [key,label] of [['','All'],['table','Tables'],['figure','Figures'],['image','Images']]){
+  const count=doc.review.regions.filter(r=>r.kind===key).length
+  if(key&&!count)continue
+  const tab=add(kinds,'button',key?label+' '+count:label)
+  tab.setAttribute('aria-pressed',String(!key))
+  tab.onclick=()=>{
+   active=key;filter.value='';filter.oninput()
+   for(const t of kinds.children)t.setAttribute('aria-pressed',String(t===tab))
+   rail.querySelector('button[data-search]:not([hidden])')?.click()
+  }
+ }
+ let first
+ for(const item of doc.review.regions){
+  const b=add(rail,'button',item.title)
+  b.dataset.kind=item.kind
+  add(b,'small',(item.figureType||item.kind)+' · p. '+[...new Set(item.fragments.map(f=>f.page))].join(', ')+(item.records?' · '+item.records.length+' rows':''))
+  b.dataset.search=[item.title,item.text,item.figureType,item.kind==='figure'?'graph chart figure':'',...(item.records||[]).flatMap(r=>Object.values(r.cells).map(c=>c.text))].join(' ').toLowerCase()
+  b.onclick=()=>select(item,b);first??=b
+ }
+ first?.click()
+}
+function decodePdf(p,file){
+ assertIR(p.version===1&&p.pages?.length&&Array.isArray(p.review?.regions)&&p.pages.every(x=>x.width>0&&x.height>0&&Array.isArray(x.atoms)),'Invalid PDF IR')
+ decoded={base:fileBase(file.name),name:file.name,pdf:true};doc=p
+ $('decodeName').textContent=file.name;$('decodeInfo').textContent=p.review.summary
+ $('original').hidden=!p.originalPdfBase64
+ if(p.originalPdfBase64){
+ const bytes=atob(p.originalPdfBase64);assertIR(bytes.startsWith('%PDF-'),'Invalid original PDF')
+ originalUrl=URL.createObjectURL(new Blob([Uint8Array.from(bytes,c=>c.charCodeAt(0))],{type:'application/pdf'}))
+ $('original').href=originalUrl;$('original').download=decoded.base+'.original.pdf'
+ }
+ $('original').textContent='Download original PDF';$('rebuild').textContent='Build PDF from JSON'
+ document.querySelector('#decoded small').textContent='Preview shows the saved pages. Rebuild uses positioned text, images and lines on the local server. Fonts, non-ASCII characters and graphics may differ. Use the original for an exact copy.'
+ $('decodeDrop').hidden=true;$('decoded').hidden=false
+}
+async function buildPdf(){
+ const b=$('rebuild');b.disabled=true
+ try{
+ const {originalPdfBase64,pages,assets,version,document:meta}=doc
+ const body=JSON.stringify({version,document:meta,assets,pages:pages.map(p=>({...p,preview:''}))})
+ const res=await fetchOk('/rebuild-pdf',{method:'POST',headers:{'X-DocIR':'1','X-Workbook-Name':'pdf.json'},body})
+ if(rebuiltUrl)URL.revokeObjectURL(rebuiltUrl)
+ rebuiltUrl=URL.createObjectURL(await res.blob())
+ const a=document.createElement('a');a.href=rebuiltUrl;a.download=decoded.base+'.rebuilt.pdf';a.click()
+ }catch(e){fail(e)}finally{b.disabled=false}
+}
+
+const query=new URLSearchParams(location.search)
+const browsing=query.has('runs')||query.has('run')
+$(query.has('decoder')?'decoderTab':browsing?'runsTab':'newTab').setAttribute('aria-current','page')
+if(query.has('decoder')){show('decoder');$('status').hidden=true}
+else if(browsing)historyPage()
+</script></html>

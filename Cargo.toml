@@ -1,0 +1,16 @@
+[package]
+name = "docir"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+base64 = "0.23"
+tiny_http = "0.12"
+zip = {version="4",default-features=false,features=["deflate"]}
+serde = {version="1",features=["derive"]}
+serde_json = {version="1",features=["float_roundtrip"]}
+roxmltree = "0.21"
+quick-xml = "0.38"
+dotenvy = "0.15"
+rusqlite = {version="0.37",features=["bundled"]}
+ureq = {version="3",features=["json"]}

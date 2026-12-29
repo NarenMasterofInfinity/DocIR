@@ -1,0 +1,11 @@
+.env*
+!.env.example
+/target
+*.docir
+
+/bench-results/
+
+*.partial
+/.docir-runs/
+
+*.ir.json
